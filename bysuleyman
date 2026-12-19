@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>byS Süleyman Saç Tasarım</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { min-height: 100vh; background: #fff7f2; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .card { width: 100%; max-width: 420px; background: #fff; border: 2px solid #f07b3f; border-radius: 24px; padding: 28px 22px; box-shadow: 0 12px 30px rgba(0,0,0,0.08); text-align: center; }
+    .badge { display: inline-block; font-size: 12px; font-weight: 700; color: #f07b3f; background: #fff0e8; padding: 6px 12px; border-radius: 999px; margin-bottom: 14px; }
+    h1 { font-size: 24px; color: #1f2937; margin-bottom: 4px; }
+    p.sub { font-size: 13px; letter-spacing: 2px; color: #6b7280; margin-bottom: 22px; }
+    .btn { display: block; width: 100%; text-decoration: none; padding: 15px 18px; border-radius: 14px; font-weight: 700; font-size: 15px; margin-bottom: 12px; border: none; cursor: pointer; }
+    .btn-ig { background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af); color: #fff; }
+    .btn-g { background: #1a73e8; color: #fff; }
+    .iban-box { margin-top: 14px; background: #fff3eb; border: 1.5px dashed #f07b3f; border-radius: 16px; padding: 14px; }
+    .iban-label { font-size: 12px; font-weight: 700; color: #b45309; margin-bottom: 6px; }
+    .iban-val { font-size: 13px; font-weight: 700; color: #111827; word-break: break-all; margin-bottom: 10px; }
+    .btn-copy { background: #f07b3f; color: #fff; margin-bottom: 0; padding: 11px 14px; font-size: 14px; }
+    .foot { margin-top: 18px; font-size: 13px; color: #6b7280; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">NFC • TEMASSIZ BAĞLANTI</div>
+    <h1>byS Süleyman</h1>
+    <p class="sub">SAÇ TASARIM</p>
+
+    <!-- Buradaki linkleri müşteriye göre değiştir -->
+    <a class="btn btn-ig" href="https://instagram.com/" target="_blank" rel="noopener">Instagram’da Takip Et</a>
+    <a class="btn btn-g" href="https://g.page/" target="_blank" rel="noopener">Google’da Değerlendir</a>
+
+    <div class="iban-box">
+      <div class="iban-label">IBAN</div>
+      <div class="iban-val" id="ibanText">TR88 0001 2009 7260 0001 0090 28</div>
+      <button class="btn btn-copy" onclick="copyIban()">IBAN Kopyala</button>
+    </div>
+
+    <div class="foot">Teşekkür Ederiz!</div>
+  </div>
+
+  <script>
+    function copyIban() {
+      const iban = document.getElementById("ibanText").innerText.trim();
+      navigator.clipboard.writeText(iban).then(() => {
+        const btn = document.querySelector(".btn-copy");
+        btn.innerText = "Kopyalandı ✓";
+        setTimeout(() => btn.innerText = "IBAN Kopyala", 1800);
+      });
+    }
+  </script>
+</body>
+</html>
